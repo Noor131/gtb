@@ -1,0 +1,17 @@
+from flask import Flask
+import threading, subprocess, sys
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Bot is running!"
+
+def run_bot():
+    subprocess.call([sys.executable, "gmail_to_telegram.py"])
+
+if __name__ == "__main__":
+    # Run the bot in a background thread
+    t = threading.Thread(target=run_bot)
+    t.start()
+    app.run(host='0.0.0.0', port=10000)
